@@ -1,23 +1,4 @@
-# Ignore media files
-*.mp3
-*.mp4
-*.avi
-*.mov
-
-# Ignore images
-*.png
-*.jpg
-*.jpeg
-
-# Ignore zips
-*.zip
-
-# Ignore build artifacts
-artifacts/
-video/
-
-# AWS local history (optional)
-history.json
-new_history.json
-fail.json
+node_modules/
+.env
+*.log
 

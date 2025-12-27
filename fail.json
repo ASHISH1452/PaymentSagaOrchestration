@@ -1,0 +1,126 @@
+{
+    "events": [
+        {
+            "timestamp": "2025-12-25T14:54:51.951265+05:30",
+            "type": "ExecutionStarted",
+            "id": 1,
+            "previousEventId": 0,
+            "executionStartedEventDetails": {
+                "input": "{\"paymentId\": \"123\", \"amount\": 500}",
+                "inputDetails": {
+                    "truncated": false
+                },
+                "roleArn": "arn:aws:iam::000000000000:role/stepfn"
+            }
+        },
+        {
+            "timestamp": "2025-12-25T14:54:51.951519+05:30",
+            "type": "TaskStateEntered",
+            "id": 2,
+            "previousEventId": 0,
+            "stateEnteredEventDetails": {
+                "name": "ValidatePayment",
+                "input": "{\"paymentId\":\"123\",\"amount\":500}",
+                "inputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2025-12-25T14:54:51.952276+05:30",
+            "type": "LambdaFunctionScheduled",
+            "id": 3,
+            "previousEventId": 2,
+            "lambdaFunctionScheduledEventDetails": {
+                "resource": "arn:aws:lambda:us-east-1:000000000000:function:validatePaymentFn",
+                "input": "{\"paymentId\": \"123\", \"amount\": 500}",
+                "inputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2025-12-25T14:54:51.952282+05:30",
+            "type": "LambdaFunctionStarted",
+            "id": 4,
+            "previousEventId": 3
+        },
+        {
+            "timestamp": "2025-12-25T14:54:51.975378+05:30",
+            "type": "LambdaFunctionSucceeded",
+            "id": 5,
+            "previousEventId": 4,
+            "lambdaFunctionSucceededEventDetails": {
+                "output": "{\"status\": \"VALIDATED\"}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2025-12-25T14:54:51.990275+05:30",
+            "type": "TaskStateExited",
+            "id": 6,
+            "previousEventId": 5,
+            "stateExitedEventDetails": {
+                "name": "ValidatePayment",
+                "output": "{\"status\":\"VALIDATED\"}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2025-12-25T14:54:51.990298+05:30",
+            "type": "TaskStateEntered",
+            "id": 7,
+            "previousEventId": 6,
+            "stateEnteredEventDetails": {
+                "name": "ProcessPayment",
+                "input": "{\"status\":\"VALIDATED\"}",
+                "inputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2025-12-25T14:54:51.990436+05:30",
+            "type": "LambdaFunctionScheduled",
+            "id": 8,
+            "previousEventId": 7,
+            "lambdaFunctionScheduledEventDetails": {
+                "resource": "arn:aws:lambda:us-east-1:000000000000:function:processPaymentFn",
+                "input": "{\"status\": \"VALIDATED\"}",
+                "inputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2025-12-25T14:54:51.990439+05:30",
+            "type": "LambdaFunctionStarted",
+            "id": 9,
+            "previousEventId": 8
+        },
+        {
+            "timestamp": "2025-12-25T14:54:53.154518+05:30",
+            "type": "LambdaFunctionFailed",
+            "id": 10,
+            "previousEventId": 9,
+            "lambdaFunctionFailedEventDetails": {
+                "error": "Exception",
+                "cause": "{\"errorType\":\"Runtime.ImportModuleError\",\"errorMessage\":\"Error: Cannot find module 'aws-sdk'\\nRequire stack:\\n- /var/task/index.js\\n- /var/runtime/index.mjs\",\"trace\":[\"Runtime.ImportModuleError: Error: Cannot find module 'aws-sdk'\",\"Require stack:\",\"- /var/task/index.js\",\"- /var/runtime/index.mjs\",\"    at _loadUserApp (file:///var/runtime/index.mjs:1192:17)\",\"    at async UserFunction.js.module.exports.load (file:///var/runtime/index.mjs:1235:21)\",\"    at async start (file:///var/runtime/index.mjs:1454:23)\",\"    at async file:///var/runtime/index.mjs:1464:1\"]}"
+            }
+        },
+        {
+            "timestamp": "2025-12-25T14:54:53.154978+05:30",
+            "type": "ExecutionFailed",
+            "id": 11,
+            "previousEventId": 10,
+            "executionFailedEventDetails": {
+                "error": "Exception",
+                "cause": "{\"errorType\":\"Runtime.ImportModuleError\",\"errorMessage\":\"Error: Cannot find module 'aws-sdk'\\nRequire stack:\\n- /var/task/index.js\\n- /var/runtime/index.mjs\",\"trace\":[\"Runtime.ImportModuleError: Error: Cannot find module 'aws-sdk'\",\"Require stack:\",\"- /var/task/index.js\",\"- /var/runtime/index.mjs\",\"    at _loadUserApp (file:///var/runtime/index.mjs:1192:17)\",\"    at async UserFunction.js.module.exports.load (file:///var/runtime/index.mjs:1235:21)\",\"    at async start (file:///var/runtime/index.mjs:1454:23)\",\"    at async file:///var/runtime/index.mjs:1464:1\"]}"
+            }
+        }
+    ]
+}
