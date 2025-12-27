@@ -1,0 +1,126 @@
+{
+    "events": [
+        {
+            "timestamp": "2025-12-25T15:19:07.141840+05:30",
+            "type": "ExecutionStarted",
+            "id": 1,
+            "previousEventId": 0,
+            "executionStartedEventDetails": {
+                "input": "{\"paymentId\": 123, \"amount\": 500}",
+                "inputDetails": {
+                    "truncated": false
+                },
+                "roleArn": "arn:aws:iam::000000000000:role/stepfn"
+            }
+        },
+        {
+            "timestamp": "2025-12-25T15:19:07.142226+05:30",
+            "type": "TaskStateEntered",
+            "id": 2,
+            "previousEventId": 0,
+            "stateEnteredEventDetails": {
+                "name": "ValidatePayment",
+                "input": "{\"paymentId\":123,\"amount\":500}",
+                "inputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2025-12-25T15:19:07.143240+05:30",
+            "type": "LambdaFunctionScheduled",
+            "id": 3,
+            "previousEventId": 2,
+            "lambdaFunctionScheduledEventDetails": {
+                "resource": "arn:aws:lambda:us-east-1:000000000000:function:validatePaymentFn",
+                "input": "{\"paymentId\": 123, \"amount\": 500}",
+                "inputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2025-12-25T15:19:07.143246+05:30",
+            "type": "LambdaFunctionStarted",
+            "id": 4,
+            "previousEventId": 3
+        },
+        {
+            "timestamp": "2025-12-25T15:19:08.255714+05:30",
+            "type": "LambdaFunctionSucceeded",
+            "id": 5,
+            "previousEventId": 4,
+            "lambdaFunctionSucceededEventDetails": {
+                "output": "{\"status\": \"VALIDATED\"}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2025-12-25T15:19:08.267283+05:30",
+            "type": "TaskStateExited",
+            "id": 6,
+            "previousEventId": 5,
+            "stateExitedEventDetails": {
+                "name": "ValidatePayment",
+                "output": "{\"status\":\"VALIDATED\"}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2025-12-25T15:19:08.267305+05:30",
+            "type": "TaskStateEntered",
+            "id": 7,
+            "previousEventId": 6,
+            "stateEnteredEventDetails": {
+                "name": "ProcessPayment",
+                "input": "{\"status\":\"VALIDATED\"}",
+                "inputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2025-12-25T15:19:08.267432+05:30",
+            "type": "LambdaFunctionScheduled",
+            "id": 8,
+            "previousEventId": 7,
+            "lambdaFunctionScheduledEventDetails": {
+                "resource": "arn:aws:lambda:us-east-1:000000000000:function:processPaymentFn",
+                "input": "{\"status\": \"VALIDATED\"}",
+                "inputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2025-12-25T15:19:08.267437+05:30",
+            "type": "LambdaFunctionStarted",
+            "id": 9,
+            "previousEventId": 8
+        },
+        {
+            "timestamp": "2025-12-25T15:19:10.542203+05:30",
+            "type": "LambdaFunctionFailed",
+            "id": 10,
+            "previousEventId": 9,
+            "lambdaFunctionFailedEventDetails": {
+                "error": "Exception",
+                "cause": "{\"errorType\":\"ReferenceError\",\"errorMessage\":\"AWS is not defined\",\"trace\":[\"ReferenceError: AWS is not defined\",\"    at Object.<anonymous> (/var/task/index.js:1:1)\",\"    at Module._compile (node:internal/modules/cjs/loader:1364:14)\",\"    at Module._extensions..js (node:internal/modules/cjs/loader:1422:10)\",\"    at Module.load (node:internal/modules/cjs/loader:1203:32)\",\"    at Module._load (node:internal/modules/cjs/loader:1019:12)\",\"    at Module.require (node:internal/modules/cjs/loader:1231:19)\",\"    at require (node:internal/modules/helpers:177:18)\",\"    at _tryRequireFile (file:///var/runtime/index.mjs:1092:37)\",\"    at _tryRequire (file:///var/runtime/index.mjs:1151:25)\",\"    at _loadUserApp (file:///var/runtime/index.mjs:1186:22)\"]}"
+            }
+        },
+        {
+            "timestamp": "2025-12-25T15:19:10.542462+05:30",
+            "type": "ExecutionFailed",
+            "id": 11,
+            "previousEventId": 10,
+            "executionFailedEventDetails": {
+                "error": "Exception",
+                "cause": "{\"errorType\":\"ReferenceError\",\"errorMessage\":\"AWS is not defined\",\"trace\":[\"ReferenceError: AWS is not defined\",\"    at Object.<anonymous> (/var/task/index.js:1:1)\",\"    at Module._compile (node:internal/modules/cjs/loader:1364:14)\",\"    at Module._extensions..js (node:internal/modules/cjs/loader:1422:10)\",\"    at Module.load (node:internal/modules/cjs/loader:1203:32)\",\"    at Module._load (node:internal/modules/cjs/loader:1019:12)\",\"    at Module.require (node:internal/modules/cjs/loader:1231:19)\",\"    at require (node:internal/modules/helpers:177:18)\",\"    at _tryRequireFile (file:///var/runtime/index.mjs:1092:37)\",\"    at _tryRequire (file:///var/runtime/index.mjs:1151:25)\",\"    at _loadUserApp (file:///var/runtime/index.mjs:1186:22)\"]}"
+            }
+        }
+    ]
+}

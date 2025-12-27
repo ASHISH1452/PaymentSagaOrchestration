@@ -1,0 +1,42 @@
+{
+  "Comment": "Local Payment SAGA",
+  "StartAt": "ValidatePayment",
+  "States": {
+    "ValidatePayment": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:us-east-1:000000000000:function:validatePaymentFn",
+
+      "ResultPath": "$.validation",
+
+      "Next": "ProcessPayment"
+    },
+
+    "ProcessPayment": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:us-east-1:000000000000:function:processPaymentFn",
+
+      "InputPath": "$",
+
+      "Next": "PublishFraudEvent"
+    },
+
+    "PublishFraudEvent": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:us-east-1:000000000000:function:publishFraudEventFn",
+      "Next": "FinalStatus"
+    },
+
+    "FinalStatus": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:us-east-1:000000000000:function:finalStatusFn",
+      "Next": "Notify"
+    },
+
+    "Notify": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:us-east-1:000000000000:function:sendNotificationFn",
+      "End": true
+    }
+  }
+}
+

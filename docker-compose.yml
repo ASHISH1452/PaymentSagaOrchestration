@@ -1,0 +1,19 @@
+version: '3.9'
+services:
+  localstack:
+    image: localstack/localstack:3.7
+    ports: ['4566:4566']
+    environment:
+      - SERVICES=lambda,apigateway,dynamodb,stepfunctions,sns,iam,logs,cloudwatch,sts
+      - AWS_DEFAULT_REGION=us-east-1
+      - LAMBDA_EXECUTOR=docker
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock"
+      - "./lambdas:/opt/code/lambdas"
+      - "./stepfn:/opt/code/stepfn"
+
+  redpanda:
+    image: docker.redpanda.com/redpandadata/redpanda:latest
+    ports: ['9092:9092','9644:9644']
+    command: >
+      redpanda start --overprovisioned --smp 1 --memory 1G --reserve-memory 0M --node-id 0 --check=false

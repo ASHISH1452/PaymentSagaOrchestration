@@ -1,0 +1,1 @@
+exports.handler = async ()=>({ msg:'Notification sent!' });
